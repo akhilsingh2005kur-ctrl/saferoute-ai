@@ -29,8 +29,8 @@ export default function Settings() {
             ['Supabase Auth & Database', config.isLive ? 'Connected · live' : 'Not configured', config.isLive],
             ['Supabase Realtime', config.isLive ? 'Connected · live' : 'Not configured', config.isLive],
             ['Google Maps', config.googleMapsKey ? 'Configured' : 'Not configured · OpenStreetMap tiles', Boolean(config.googleMapsKey)],
-            ['AI Incident Intelligence', 'Edge Function · rule-based fallback unless OPENAI_API_KEY set', false],
-            ['Push notifications', 'Expo device registration; configure the database webhook for delivery', false],
+            ['AI Incident Intelligence', config.isLive ? 'Supabase Edge Function · real LLM when OPENAI_API_KEY is set' : 'Not configured', false],
+            ['Push notifications', 'Edge Function + database trigger · active', true],
           ].map(([name, status, ok]) => (
             <div key={String(name)} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-navy-700 p-3">
               <span className="font-medium">{name}</span><Badge tone={ok ? 'green' : 'amber'}>{status}</Badge>
@@ -65,7 +65,7 @@ export default function Settings() {
         </ul>
       </Card>
 
-      <Card title="About this build" subtitle={<span className="inline-flex items-center gap-1"><ShieldCheck size={13} /> Portfolio MVP</span>}>
+      <Card title="About this build" subtitle={<span className="inline-flex items-center gap-1"><ShieldCheck size={13} /> Live deployment</span>}>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           The web dashboard uses Supabase Auth, PostgreSQL RLS and Realtime for admin, parent and driver accounts. Live GPS, route anomaly alerts, ETA estimates and incident triage operate on stored trip data. Expo mobile clients use the same Supabase project.
         </p>

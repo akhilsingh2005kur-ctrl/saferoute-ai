@@ -17,16 +17,6 @@ export type Route = {
 };
 export type Student = { id: string; parent_id: string; stop_id: string | null; full_name: string; grade: string | null };
 export type Driver = { id: string; full_name: string; license_no: string; phone: string | null };
-export type SampleParent = { id: string; full_name: string; phone: string | null; is_sample: true };
-export type SampleDriver = { id: string; full_name: string; license_no: string; phone: string | null; is_sample: true };
-export type SampleStudent = {
-  id: string;
-  parent_id: string;
-  stop_id: string;
-  full_name: string;
-  grade: string;
-  is_sample: true;
-};
 export type Trip = {
   id: string;
   route_id: string;
@@ -71,9 +61,6 @@ export type Snapshot = {
   routes: Route[];
   students: Student[];
   drivers: Driver[];
-  sampleParents: SampleParent[];
-  sampleDrivers: SampleDriver[];
-  sampleStudents: SampleStudent[];
   trips: Trip[];
   locations: TripLocation[];
   studentStatuses: StudentTripStatus[];

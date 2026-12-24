@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useApp } from '../store/AppContext';
-import { Badge, Button, Card, EmptyState, Input, Modal, Select } from '../components/ui';
+import { Button, Card, EmptyState, Input, Modal, Select } from '../components/ui';
 
 export function Buses() {
   const { data, saveBus, deleteBus } = useApp();
@@ -50,7 +50,6 @@ export function Drivers() {
   const [form, setForm] = useState({ id: '', license_no: '', phone: '' });
   const [error, setError] = useState<string | null>(null);
   const shown = data.drivers.filter(d => d.full_name.toLowerCase().includes(q.toLowerCase()) || d.license_no.toLowerCase().includes(q.toLowerCase()));
-  const sampleShown = data.sampleDrivers.filter(d => d.full_name.toLowerCase().includes(q.toLowerCase()) || d.license_no.toLowerCase().includes(q.toLowerCase()));
   const candidates = data.profiles.filter(p => p.role !== 'admin' &&
     (!data.drivers.some(d => d.id === p.id) || p.id === form.id));
 
@@ -89,17 +88,6 @@ export function Drivers() {
       </form>
     </Modal>
   </Card>
-  <Card title="Sample Driver Roster" subtitle={`${data.sampleDrivers.length} fictional records · not eligible for trips`}
-    actions={<Badge tone="amber">SAMPLE</Badge>}>
-    {!sampleShown.length ? <EmptyState title="No sample drivers found" description="Adjust your search to see the sample roster." /> :
-      <div className="overflow-x-auto"><table className="w-full text-sm">
-        <thead><tr className="text-left text-xs text-slate-500 border-b border-slate-200 dark:border-navy-700"><th className="py-2">Name</th><th>Licence</th><th>Phone</th><th>Label</th></tr></thead>
-        <tbody>{sampleShown.map(d => <tr key={d.id} className="border-b border-slate-100 dark:border-navy-800/60">
-          <td className="py-3 font-semibold">{d.full_name}</td><td className="font-mono text-xs">{d.license_no}</td><td>{d.phone ?? '—'}</td>
-          <td><Badge tone="amber">SAMPLE</Badge></td>
-        </tr>)}</tbody>
-      </table></div>}
-  </Card>
   </div>;
 }
 
@@ -110,16 +98,7 @@ export function Students() {
   const [form, setForm] = useState<{ id?: string; full_name: string; parent_id: string; stop_id: string; grade: string }>({ full_name: '', parent_id: '', stop_id: '', grade: '' });
   const [error, setError] = useState<string | null>(null);
   const allStops = data.routes.flatMap(r => r.stops);
-  const stopsById = new Map(allStops.map(stop => [stop.id, stop]));
-  const parentsById = new Map(data.sampleParents.map(parent => [parent.id, parent]));
   const shown = data.students.filter(s => s.full_name.toLowerCase().includes(q.toLowerCase()));
-  const sampleShown = data.sampleStudents.filter(student => {
-    const parentName = parentsById.get(student.parent_id)?.full_name ?? '';
-    const stopName = stopsById.get(student.stop_id)?.name ?? '';
-    const search = q.toLowerCase();
-    return student.full_name.toLowerCase().includes(search) ||
-      parentName.toLowerCase().includes(search) || stopName.toLowerCase().includes(search);
-  });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,34 +144,6 @@ export function Students() {
         <div className="flex justify-end gap-2"><Button type="button" variant="secondary" onClick={() => setModal(false)}>Cancel</Button><Button>Save</Button></div>
       </form>
     </Modal>
-  </Card>
-  <Card title="Sample Student Roster" subtitle={`${data.sampleStudents.length} fictional students · ${data.sampleParents.length} linked sample parents · locations assigned to route stops`}
-    actions={<Badge tone="amber">SAMPLE</Badge>}>
-    {!sampleShown.length ? <EmptyState title="No sample students found" description="Adjust your search to see the sample roster." /> :
-      <div className="overflow-x-auto"><table className="w-full text-sm">
-        <thead><tr className="text-left text-xs text-slate-500 border-b border-slate-200 dark:border-navy-700"><th className="py-2">Student</th><th>Grade</th><th>Pickup location</th><th>Parent</th><th>Label</th></tr></thead>
-        <tbody>{sampleShown.map(student => {
-          const stop = stopsById.get(student.stop_id);
-          return <tr key={student.id} className="border-b border-slate-100 dark:border-navy-800/60">
-            <td className="py-3 font-semibold">{student.full_name}</td>
-            <td>{student.grade}</td>
-            <td>{stop ? <>{stop.name} <span className="text-xs text-slate-500">({stop.lat.toFixed(4)}, {stop.lng.toFixed(4)})</span></> : 'Unassigned'}</td>
-            <td>{parentsById.get(student.parent_id)?.full_name ?? 'Missing sample parent'}</td>
-            <td><Badge tone="amber">SAMPLE</Badge></td>
-          </tr>;
-        })}</tbody>
-      </table></div>}
-  </Card>
-  <Card title="Sample Parent Roster" subtitle={`${data.sampleParents.length} fictional, non-login parent records`}
-    actions={<Badge tone="amber">SAMPLE</Badge>}>
-    {!data.sampleParents.length ? <EmptyState title="No sample parents" description="No sample parent records are available." /> :
-      <div className="overflow-x-auto"><table className="w-full text-sm">
-        <thead><tr className="text-left text-xs text-slate-500 border-b border-slate-200 dark:border-navy-700"><th className="py-2">Parent reference</th><th>Name</th><th>Label</th></tr></thead>
-        <tbody>{data.sampleParents.map(parent => <tr key={parent.id} className="border-b border-slate-100 dark:border-navy-800/60">
-          <td className="py-3 font-mono text-xs">{parent.id}</td><td className="font-semibold">{parent.full_name}</td>
-          <td><Badge tone="amber">SAMPLE</Badge></td>
-        </tr>)}</tbody>
-      </table></div>}
   </Card>
   </div>;
 }

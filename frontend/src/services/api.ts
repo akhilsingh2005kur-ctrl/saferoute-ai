@@ -1,7 +1,6 @@
 import type {
   AppNotification, Bus, Driver, Incident, Point, Priority, Profile, Role, Route,
-  RouteStop, SampleDriver, SampleParent, SampleStudent, Session, Snapshot, Student,
-  StudentStatus, Trip, TripLocation,
+  RouteStop, Session, Snapshot, Student, StudentStatus, Trip, TripLocation,
 } from '../types';
 import { config } from '../config';
 import { supabase } from '../lib/supabase';
@@ -9,8 +8,7 @@ import { classifyIncident } from '../lib/ai';
 
 const EMPTY: Snapshot = {
   profiles: [], buses: [], routes: [], students: [], drivers: [],
-  sampleParents: [], sampleDrivers: [], sampleStudents: [], trips: [],
-  locations: [], studentStatuses: [], incidents: [], notifications: [],
+  trips: [], locations: [], studentStatuses: [], incidents: [], notifications: [],
 };
 
 function throwIfError(result: { error: { message: string } | null }): void {
@@ -83,7 +81,7 @@ class SupabaseService implements DataService {
   async signOut(): Promise<void> { throwIfError(await this.db.auth.signOut()); }
 
   async load(): Promise<Snapshot> {
-    const [profiles, buses, routes, stops, students, drivers, sampleParents, sampleDrivers, sampleStudents,
+    const [profiles, buses, routes, stops, students, drivers,
       trips, locations, studentStatuses, incidents, notifications] =
       await Promise.all([
         this.db.from('profiles').select('*'),
@@ -92,16 +90,13 @@ class SupabaseService implements DataService {
         this.db.from('route_stops').select('*').order('seq'),
         this.db.from('students').select('*'),
         this.db.from('drivers').select('id, license_no, phone, profiles(full_name)'),
-        this.db.from('sample_roster_parents').select('*').order('id'),
-        this.db.from('sample_roster_drivers').select('*').order('id'),
-        this.db.from('sample_roster_students').select('*').order('full_name'),
         this.db.from('trips').select('*').order('created_at', { ascending: false }),
         this.db.from('trip_locations').select('*').order('recorded_at', { ascending: false }).limit(2000),
         this.db.from('student_trip_status').select('*'),
         this.db.from('incidents').select('*').order('created_at', { ascending: false }),
         this.db.from('notifications').select('*').order('created_at', { ascending: false }).limit(200),
       ]);
-    const errors = [profiles, buses, routes, stops, students, drivers, sampleParents, sampleDrivers, sampleStudents,
+    const errors = [profiles, buses, routes, stops, students, drivers,
       trips, locations, studentStatuses, incidents, notifications]
       .find(r => r.error)?.error;
     if (errors) throw errors;
@@ -115,9 +110,6 @@ class SupabaseService implements DataService {
       students: (students.data ?? []) as Student[],
       drivers: ((drivers.data ?? []) as unknown as { id: string; license_no: string; phone: string | null; profiles: { full_name: string } | null }[])
         .map(d => ({ id: d.id, license_no: d.license_no, phone: d.phone, full_name: d.profiles?.full_name ?? 'Driver' })),
-      sampleParents: (sampleParents.data ?? []) as SampleParent[],
-      sampleDrivers: (sampleDrivers.data ?? []) as SampleDriver[],
-      sampleStudents: (sampleStudents.data ?? []) as SampleStudent[],
       trips: (trips.data ?? []) as Trip[],
       locations: ((locations.data ?? []) as TripLocation[]).reverse(),
       studentStatuses: (studentStatuses.data ?? []) as Snapshot['studentStatuses'],

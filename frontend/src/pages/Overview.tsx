@@ -21,9 +21,9 @@ export default function Overview() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
         <StatCard label="Total buses" value={data.buses.length} hint={`${data.trips.filter(t => t.status === 'active').length} active trip(s)`} icon={<Bus size={19} />} />
-        <StatCard label="Drivers" value={data.drivers.length + data.sampleDrivers.length} hint={`${data.drivers.length} account-linked · ${data.sampleDrivers.length} SAMPLE`} icon={<UserCog size={19} />} tone="green" />
-        <StatCard label="Students" value={data.students.length + data.sampleStudents.length} hint={`${onboard} on active trip · ${data.sampleStudents.length} SAMPLE`} icon={<GraduationCap size={19} />} tone="blue" />
-        <StatCard label="Parents" value={data.profiles.filter(p => p.role === 'parent').length + data.sampleParents.length} hint={`${data.sampleParents.length} SAMPLE`} icon={<Users size={19} />} tone="blue" />
+        <StatCard label="Drivers" value={data.drivers.length} hint={`${data.drivers.length} registered driver${data.drivers.length === 1 ? '' : 's'}`} icon={<UserCog size={19} />} tone="green" />
+        <StatCard label="Students" value={data.students.length} hint={`${onboard} on active trip`} icon={<GraduationCap size={19} />} tone="blue" />
+        <StatCard label="Parents" value={data.profiles.filter(p => p.role === 'parent').length} hint="registered parent accounts" icon={<Users size={19} />} tone="blue" />
         <StatCard label="Open incidents" value={openIncidents.length} hint={openIncidents.length ? 'Needs admin review' : 'All clear'} icon={<ShieldAlert size={19} />} tone={openIncidents.length ? 'red' : 'amber'} />
       </div>
 
