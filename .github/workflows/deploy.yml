@@ -39,6 +39,10 @@ jobs:
 
       - name: Build frontend
         working-directory: frontend
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://appuqkqijslpmirjnhwr.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_INSedwMMwYiwWE6XWWXbLA_f6nNtbRP' }}
+          VITE_GOOGLE_MAPS_API_KEY: ${{ vars.VITE_GOOGLE_MAPS_API_KEY }}
         run: npm run build
 
       - name: Upload Pages artifact
