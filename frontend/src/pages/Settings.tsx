@@ -29,7 +29,7 @@ export default function Settings() {
             ['Supabase Auth & Database', config.isLive ? 'Connected · live' : 'Not configured', config.isLive],
             ['Supabase Realtime', config.isLive ? 'Connected · live' : 'Not configured', config.isLive],
             ['Google Maps', config.googleMapsKey ? 'Configured' : 'Not configured · OpenStreetMap tiles', Boolean(config.googleMapsKey)],
-            ['AI Incident Intelligence', config.isLive ? 'Supabase Edge Function · real LLM when OPENAI_API_KEY is set' : 'Not configured', false],
+            ['AI Incident Intelligence', config.isLive ? 'Supabase Edge Function · Gemini LLM (GEMINI_API_KEY server-side)' : 'Not configured', false],
             ['Push notifications', 'Edge Function + database trigger · active', true],
           ].map(([name, status, ok]) => (
             <div key={String(name)} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-navy-700 p-3">

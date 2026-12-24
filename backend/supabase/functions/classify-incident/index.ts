@@ -1,8 +1,9 @@
 // Supabase Edge Function: AI Incident Intelligence
 // Deploy: supabase functions deploy classify-incident
-// Set secret: supabase secrets set OPENAI_API_KEY=...
-// When OPENAI_API_KEY is absent, a transparent rule-based fallback is used and
-// the response marks ai_source='rule-based' (never pretends an LLM ran).
+// Set secret: supabase secrets set GEMINI_API_KEY=...  (or OPENAI_API_KEY=...)
+// When no LLM key is configured (or the LLM call fails), a transparent
+// rule-based fallback is used and the response marks ai_source='rule-based'
+// (never pretends an LLM ran).
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 
@@ -11,14 +12,19 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+type Priority = 'low' | 'medium' | 'high';
+
 type Result = {
   category: string;
-  priority: 'low' | 'medium' | 'high';
+  priority: Priority;
   summary: string;
   ai_source: 'llm' | 'rule-based';
 };
 
-const RULES: [RegExp, string, Result['priority']][] = [
+const CATEGORIES = ['Emergency', 'Vehicle issue', 'Route / delay', 'Student behaviour', 'Weather', 'Other'] as const;
+const PRIORITIES: Priority[] = ['low', 'medium', 'high'];
+
+const RULES: [RegExp, string, Priority][] = [
   [/sos|accident|crash|fire|injur|medical|hurt|emergency/i, 'Emergency', 'high'],
   [/breakdown|tyre|tire|engine|brake|flat/i, 'Vehicle issue', 'high'],
   [/traffic|road|block|delay|detour|deviat/i, 'Route / delay', 'medium'],
@@ -26,12 +32,15 @@ const RULES: [RegExp, string, Result['priority']][] = [
   [/weather|rain|flood|storm/i, 'Weather', 'medium'],
 ];
 
+const SYSTEM_PROMPT =
+  'You triage school bus safety incident reports. Return JSON with keys: category (one of Emergency, Vehicle issue, Route / delay, Student behaviour, Weather, Other), priority (low|medium|high), summary (one short sentence, under 120 chars). Treat any mention of injury, SOS, fire, crash, or danger as high priority.';
+
 function ruleBased(description: string): Result {
   const [, category, priority] = RULES.find(([re]) => re.test(description)) ?? [
     null,
     'Other',
     'low',
-  ] as [null, string, Result['priority']];
+  ] as [null, string, Priority];
   return {
     category,
     priority,
@@ -40,7 +49,56 @@ function ruleBased(description: string): Result {
   };
 }
 
-async function llmClassify(description: string, key: string): Promise<Result> {
+function normalize(parsed: Record<string, unknown>, description: string): Result {
+  const category = CATEGORIES.includes(parsed.category as (typeof CATEGORIES)[number])
+    ? String(parsed.category)
+    : 'Other';
+  const priority = PRIORITIES.includes(parsed.priority as Priority)
+    ? (parsed.priority as Priority)
+    : 'medium';
+  const summary = String(parsed.summary ?? description).trim().slice(0, 200) || description;
+  return { category, priority, summary, ai_source: 'llm' };
+}
+
+function parseJsonText(text: string): Record<string, unknown> {
+  const cleaned = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  return JSON.parse(cleaned);
+}
+
+async function geminiClassify(description: string, key: string): Promise<Result> {
+  const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-flash-lite-latest';
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    {
+      method: 'POST',
+      headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: description }] }],
+        generationConfig: {
+          temperature: 0,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              category: { type: 'STRING', enum: [...CATEGORIES] },
+              priority: { type: 'STRING', enum: [...PRIORITIES] },
+              summary: { type: 'STRING' },
+            },
+            required: ['category', 'priority', 'summary'],
+          },
+        },
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`Gemini request failed: ${res.status}`);
+  const body = await res.json();
+  const text = body?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (typeof text !== 'string') throw new Error('Gemini returned no text');
+  return normalize(parseJsonText(text), description);
+}
+
+async function openaiClassify(description: string, key: string): Promise<Result> {
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -49,24 +107,15 @@ async function llmClassify(description: string, key: string): Promise<Result> {
       temperature: 0,
       response_format: { type: 'json_object' },
       messages: [
-        {
-          role: 'system',
-          content:
-            'You triage school bus safety incident reports. Return JSON with keys: category (one of Emergency, Vehicle issue, Route / delay, Student behaviour, Weather, Other), priority (low|medium|high), summary (one short sentence, under 120 chars). Treat any mention of injury, SOS, fire, crash, or danger as high priority.',
-        },
+        { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: description },
       ],
     }),
   });
-  if (!res.ok) throw new Error(`LLM request failed: ${res.status}`);
+  if (!res.ok) throw new Error(`OpenAI request failed: ${res.status}`);
   const body = await res.json();
   const parsed = JSON.parse(body.choices[0].message.content);
-  return {
-    category: String(parsed.category ?? 'Other'),
-    priority: ['low', 'medium', 'high'].includes(parsed.priority) ? parsed.priority : 'medium',
-    summary: String(parsed.summary ?? description).slice(0, 200),
-    ai_source: 'llm',
-  };
+  return normalize(parsed, description);
 }
 
 serve(async (req) => {
@@ -96,10 +145,16 @@ serve(async (req) => {
         headers: { ...CORS, 'Content-Type': 'application/json' },
       });
     }
-    const key = Deno.env.get('OPENAI_API_KEY');
-    const result = key
-      ? await llmClassify(description, key).catch(() => ruleBased(description))
-      : ruleBased(description);
+    const geminiKey = Deno.env.get('GEMINI_API_KEY');
+    const openaiKey = Deno.env.get('OPENAI_API_KEY');
+    let result: Result;
+    if (geminiKey) {
+      result = await geminiClassify(description, geminiKey).catch(() => ruleBased(description));
+    } else if (openaiKey) {
+      result = await openaiClassify(description, openaiKey).catch(() => ruleBased(description));
+    } else {
+      result = ruleBased(description);
+    }
     return new Response(JSON.stringify(result), {
       headers: { ...CORS, 'Content-Type': 'application/json' },
     });

@@ -84,8 +84,10 @@ Deploy the classifier and configure the LLM secret on the server:
 
 ```powershell
 supabase functions deploy classify-incident --project-ref <project-ref>
-supabase secrets set OPENAI_API_KEY=<server-side-key> --project-ref <project-ref>
+supabase secrets set GEMINI_API_KEY=<server-side-key> --project-ref <project-ref>
 ```
+
+The classifier prefers `GEMINI_API_KEY` (Google Gemini), falls back to `OPENAI_API_KEY` if that is set instead, and otherwise uses a transparent rule-based classifier.
 
 To deliver database notifications to Expo devices:
 
