@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../store/AppContext';
 import { Badge, cx } from './ui';
+import logo from '../assets/logo.svg';
 
 export type PageId =
   | 'overview' | 'fleet' | 'routes' | 'trips' | 'incidents' | 'notifications'
@@ -53,7 +54,7 @@ export default function Layout({ page, setPage, children }: {
         menuOpen ? 'translate-x-0' : '-translate-x-full',
       )}>
         <div className="flex items-center gap-3 px-5 h-16 border-b border-navy-800">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-sky-400 grid place-items-center font-bold text-white shadow-lg">S</div>
+          <img src={logo} alt="SafeRoute AI logo" className="w-9 h-9 rounded-xl shadow-lg" />
           <div className="leading-tight">
             <p className="font-bold text-white tracking-tight">SafeRoute AI</p>
             <p className="text-[10px] text-slate-400 uppercase tracking-widest">School Transit Safety</p>

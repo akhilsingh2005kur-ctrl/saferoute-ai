@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { LockKeyhole, Mail, User, Sparkles } from 'lucide-react';
+import { LockKeyhole, Mail, Sparkles, User } from 'lucide-react';
 import { config } from '../config';
 import { useApp } from '../store/AppContext';
 import { Button, Input } from './ui';
+import logo from '../assets/logo.svg';
+import hero from '../assets/login-hero.svg';
+import banner from '../assets/app-banner.svg';
 
 export default function Login() {
   const { signIn, signUp } = useApp();
@@ -34,13 +37,14 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-navy-950 grid lg:grid-cols-2">
       <div className="hidden lg:flex relative flex-col justify-between p-12 bg-navy-950 text-white overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-brand-600/20 blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-sky-500/10 blur-3xl" />
+        <img src={hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/50" />
         <div className="relative flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-sky-400 grid place-items-center font-bold text-xl shadow-lg">S</div>
+          <img src={logo} alt="SafeRoute AI logo" className="w-11 h-11 rounded-2xl shadow-lg" />
           <div><p className="font-bold text-lg leading-none">SafeRoute AI</p><p className="text-xs text-slate-400 mt-1">Intelligent School Bus Safety</p></div>
         </div>
-        <div className="relative max-w-lg space-y-6">
+        <div className="relative max-w-lg space-y-6 rounded-3xl border border-white/10 bg-navy-950/50 p-6 backdrop-blur-md">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/40 bg-brand-500/10 px-3 py-1 text-xs text-blue-200">
             <Sparkles size={13} /> AI-assisted transit safety platform
           </span>
@@ -56,10 +60,11 @@ export default function Login() {
 
       <div className="flex items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="w-9 h-9 rounded-xl bg-brand-600 grid place-items-center font-bold text-white">S</div>
+          <div className="lg:hidden flex items-center gap-2 mb-6">
+            <img src={logo} alt="SafeRoute AI logo" className="w-9 h-9 rounded-xl shadow-lg" />
             <span className="font-bold text-lg">SafeRoute AI</span>
           </div>
+          <img src={banner} alt="" aria-hidden="true" className="lg:hidden mb-6 h-32 w-full rounded-2xl object-cover shadow-card" />
 
           <>
               <h2 className="text-2xl font-bold tracking-tight">{mode === 'signin' ? 'Welcome back' : 'Create your account'}</h2>

@@ -1,5 +1,9 @@
 # SafeRoute AI
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20SafeRoute%20AI-2563eb?style=for-the-badge)](https://akhilsingh2005kur-ctrl.github.io/saferoute-ai/)
+
+**Clickable live link:** [https://akhilsingh2005kur-ctrl.github.io/saferoute-ai/](https://akhilsingh2005kur-ctrl.github.io/saferoute-ai/)
+
 SafeRoute AI is a live-first school transportation safety platform. The admin web dashboard and the parent/driver Expo app authenticate against the same Supabase project. When credentials are missing, clients display setup instructions; they do not sign in with sample identities or simulate trips.
 
 ## Architecture

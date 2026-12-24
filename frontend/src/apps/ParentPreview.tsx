@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Bell, Bus, CheckCircle2, Clock, MapPin, ShieldAlert, UserRound } from 'lucide-react';
 import { useApp } from '../store/AppContext';
 import LiveMap from '../components/LiveMap';
-import { Badge, Button, Card, EmptyState, Select, StudentBadge, dateTime, time } from '../components/ui';
+import { AppBanner, Badge, Button, Card, EmptyState, Select, StudentBadge, dateTime, time } from '../components/ui';
 import { busOfTrip, driverOfTrip, routeOfTrip, stopById } from '../lib/selectors';
 
 export default function ParentPreview() {
@@ -42,6 +42,7 @@ export default function ParentPreview() {
 
   return (
     <div className="max-w-md mx-auto space-y-4">
+      <AppBanner eyebrow="Parent Safety Hub" title="Your child's journey, live." />
       <Card title="My Child" subtitle="Live school bus tracking">
         {!children.length ? <EmptyState title="No linked children" description="In live mode, link a student to your parent account in Admin." /> : <>
           <Select className="w-full" value={child?.id ?? ''} onChange={e => setChildId(e.target.value)}>

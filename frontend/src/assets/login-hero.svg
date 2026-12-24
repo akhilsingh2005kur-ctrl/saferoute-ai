@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071329"/>
+      <stop offset=".55" stop-color="#0b1b3a"/>
+      <stop offset="1" stop-color="#122753"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 340) rotate(90) scale(380 430)">
+      <stop stop-color="#2563eb" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 760) rotate(90) scale(320 340)">
+      <stop stop-color="#34d399" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0" y1="800" x2="800" y2="165" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34d399"/>
+      <stop offset=".5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="busBody" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fde047"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="pinMint" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" stroke="#93c5fd" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#grid)"/>
+  <rect width="800" height="1000" fill="url(#glowBlue)"/>
+  <rect width="800" height="1000" fill="url(#glowMint)"/>
+
+  <g stroke="#93c5fd" stroke-opacity=".1" stroke-width="1.5">
+    <ellipse cx="700" cy="150" rx="230" ry="170" transform="rotate(-18 700 150)"/>
+    <ellipse cx="700" cy="150" rx="180" ry="128" transform="rotate(-18 700 150)"/>
+    <ellipse cx="700" cy="150" rx="128" ry="86" transform="rotate(-18 700 150)"/>
+    <ellipse cx="80" cy="930" rx="240" ry="170"/>
+    <ellipse cx="80" cy="930" rx="185" ry="128"/>
+  </g>
+
+  <g stroke="#38bdf8" fill="none">
+    <circle cx="345" cy="540" r="172" stroke-opacity=".14" stroke-width="1.5"/>
+    <circle cx="345" cy="540" r="135" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="6 10"/>
+    <circle cx="345" cy="540" r="228" stroke-opacity=".1" stroke-width="1.5" stroke-dasharray="3 14"/>
+  </g>
+
+  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="url(#route)" stroke-width="22" stroke-opacity=".2" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="url(#route)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+
+  <g>
+    <circle cx="83" cy="748" r="12" fill="#071329" stroke="#34d399" stroke-width="3.5"/>
+    <circle cx="83" cy="748" r="4" fill="#a7f3d0"/>
+    <circle cx="458" cy="508" r="12" fill="#071329" stroke="#38bdf8" stroke-width="3.5"/>
+    <circle cx="458" cy="508" r="4" fill="#bae6fd"/>
+    <circle cx="766" cy="239" r="12" fill="#071329" stroke="#60a5fa" stroke-width="3.5"/>
+    <circle cx="766" cy="239" r="4" fill="#dbeafe"/>
+  </g>
+
+  <g filter="url(#glow)" transform="translate(548 378)">
+    <circle r="18" fill="#38bdf8" fill-opacity=".16"/>
+    <path d="M0 -34C-15 -34 -27 -22 -27 -7.5C-27 11 0 32 0 32C0 32 27 11 27 -7.5C27 -22 15 -34 0 -34Z" fill="url(#pinMint)"/>
+    <circle cy="-8" r="9" fill="#071329"/>
+    <circle cy="-8" r="3.5" fill="#a7f3d0"/>
+  </g>
+  <g transform="translate(700 264)">
+    <path d="M0 -25C-11 -25 -20 -16 -20 -5.5C-20 8 0 24 0 24C0 24 20 8 20 -5.5C20 -16 11 -25 0 -25Z" fill="#34d399" fill-opacity=".92"/>
+    <circle cy="-6" r="6.5" fill="#071329"/>
+  </g>
+  <g transform="translate(150 720)">
+    <path d="M0 -20C-9 -20 -16 -13 -16 -4.5C-16 6.5 0 19 0 19C0 19 16 6.5 16 -4.5C16 -13 9 -20 0 -20Z" fill="#38bdf8" fill-opacity=".9"/>
+    <circle cy="-5" r="5" fill="#071329"/>
+  </g>
+
+  <g transform="translate(258 492) rotate(-7 92 44)">
+    <ellipse cx="92" cy="98" rx="94" ry="16" fill="#020617" fill-opacity=".45" filter="url(#soft)"/>
+    <rect x="0" y="6" width="184" height="76" rx="20" fill="url(#busBody)" stroke="#fef3c7" stroke-width="1.5"/>
+    <rect x="0" y="62" width="184" height="20" rx="12" fill="#0b1b3a" fill-opacity=".88"/>
+    <rect x="0" y="40" width="184" height="4" fill="#fff" fill-opacity=".35"/>
+    <rect x="74" y="0" width="36" height="7" rx="3.5" fill="#34d399"/>
+    <rect x="14" y="18" width="28" height="24" rx="6" fill="#0b1b3a"/>
+    <rect x="18" y="22" width="20" height="16" rx="3.5" fill="#38bdf8" fill-opacity=".55"/>
+    <rect x="48" y="18" width="28" height="24" rx="6" fill="#0b1b3a"/>
+    <rect x="52" y="22" width="20" height="16" rx="3.5" fill="#38bdf8" fill-opacity=".55"/>
+    <rect x="82" y="18" width="28" height="24" rx="6" fill="#0b1b3a"/>
+    <rect x="86" y="22" width="20" height="16" rx="3.5" fill="#38bdf8" fill-opacity=".55"/>
+    <rect x="116" y="18" width="28" height="24" rx="6" fill="#0b1b3a"/>
+    <rect x="120" y="22" width="20" height="16" rx="3.5" fill="#38bdf8" fill-opacity=".55"/>
+    <rect x="150" y="18" width="24" height="24" rx="6" fill="#0b1b3a"/>
+    <rect x="153" y="22" width="18" height="16" rx="3.5" fill="#7dd3fc" fill-opacity=".6"/>
+    <circle cx="177" cy="66" r="4" fill="#fef9c3"/>
+    <circle cx="46" cy="82" r="17" fill="#0b1b3a"/>
+    <circle cx="46" cy="82" r="8" fill="#94a3b8"/>
+    <circle cx="140" cy="82" r="17" fill="#0b1b3a"/>
+    <circle cx="140" cy="82" r="8" fill="#94a3b8"/>
+  </g>
+
+  <g fill="#e0f2fe">
+    <circle cx="616" cy="620" r="2.5" opacity=".7"/>
+    <circle cx="672" cy="560" r="2" opacity=".55"/>
+    <circle cx="238" cy="330" r="2.5" opacity=".55"/>
+    <circle cx="300" cy="890" r="2" opacity=".45"/>
+    <circle cx="714" cy="780" r="2" opacity=".5"/>
+    <circle cx="104" cy="470" r="2.5" opacity=".4"/>
+    <circle cx="608" cy="150" r="2" opacity=".5"/>
+  </g>
+</svg>

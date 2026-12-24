@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KeyRound, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { ExternalLink, KeyRound, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { config } from '../config';
 import { useApp } from '../store/AppContext';
 import { Badge, Button, Card, cx } from '../components/ui';
@@ -69,6 +69,16 @@ export default function Settings() {
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           The web dashboard uses Supabase Auth, PostgreSQL RLS and Realtime for admin, parent and driver accounts. Live GPS, route anomaly alerts, ETA estimates and incident triage operate on stored trip data. Expo mobile clients use the same Supabase project.
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a href="https://akhilsingh2005kur-ctrl.github.io/saferoute-ai/" target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-brand-700">
+            Open live app <ExternalLink size={15} />
+          </a>
+          <a href="https://github.com/akhilsingh2005kur-ctrl/saferoute-ai" target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-navy-800 px-4 py-2.5 text-sm font-medium text-navy-900 dark:text-slate-100 transition hover:bg-slate-200 dark:hover:bg-navy-700">
+            View source on GitHub <ExternalLink size={15} />
+          </a>
+        </div>
       </Card>
     </div>
   );

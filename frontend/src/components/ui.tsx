@@ -1,8 +1,22 @@
 import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes } from 'react';
 import { AlertCircle, CheckCircle2, Info, Loader2, X } from 'lucide-react';
 import type { Priority, StudentStatus, TripStatus } from '../types';
+import appBanner from '../assets/app-banner.svg';
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
+
+export function AppBanner({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-navy-700/60 shadow-card">
+      <img src={appBanner} alt="" aria-hidden="true" className="h-36 w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/45 to-transparent" />
+      <div className="absolute inset-0 flex flex-col justify-end p-4">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-blue-200">{eyebrow}</p>
+        <p className="text-lg font-bold leading-tight text-white">{title}</p>
+      </div>
+    </div>
+  );
+}
 
 export function Card({ title, subtitle, actions, children, className }: {
   title?: string; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string;

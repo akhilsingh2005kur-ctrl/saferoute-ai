@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, MapPin, Navigation, Play, Radio, ShieldAlert, Square } from 'lucide-react';
 import { useApp } from '../store/AppContext';
 import LiveMap from '../components/LiveMap';
-import { Badge, Button, Card, EmptyState, Input, StudentBadge, dateTime, time } from '../components/ui';
+import { AppBanner, Badge, Button, Card, EmptyState, Input, StudentBadge, dateTime, time } from '../components/ui';
 import { deviationMetres, predictEta } from '../lib/geo';
 import { busOfTrip, routeOfTrip } from '../lib/selectors';
 import type { Point } from '../types';
@@ -47,6 +47,7 @@ export default function DriverPreview() {
 
   return (
     <div className="max-w-md mx-auto space-y-4">
+      <AppBanner eyebrow="Driver Console" title="Every stop, on track." />
       <Card title="Trip Control" subtitle={activeTrip ? `Bus ${busOfTrip(data, activeTrip)?.number} · ${route?.name}` : 'Ready to depart'}>
         {activeTrip ? (
           <div className="space-y-3">

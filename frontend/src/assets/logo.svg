@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122753"/>
+      <stop offset="1" stop-color="#071329"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="34" y1="16" x2="96" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <circle cx="64" cy="52" r="40" fill="#2563eb" opacity=".35" filter="url(#glow)"/>
+  <path d="M64 14C44.1 14 28 29.6 28 48.8C28 70.6 50.4 92.3 60.2 103.6C62.2 106 65.8 106 67.8 103.6C77.6 92.3 100 70.6 100 48.8C100 29.6 83.9 14 64 14Z" fill="url(#pin)" filter="url(#glow)"/>
+  <path d="M64 19C47 19 34 31.4 34 47.9C34 62.5 47 78.4 57.5 90.8" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>
+  <rect x="45" y="34" width="38" height="7" rx="3.5" fill="#34d399"/>
+  <rect x="42" y="41" width="44" height="39" rx="10" fill="#fff"/>
+  <rect x="47" y="46" width="34" height="16" rx="5" fill="#0b1b3a"/>
+  <rect x="50" y="49" width="12" height="10" rx="2.5" fill="#38bdf8" opacity=".85"/>
+  <rect x="66" y="49" width="12" height="10" rx="2.5" fill="#38bdf8" opacity=".85"/>
+  <circle cx="50" cy="70" r="3" fill="#fbbf24"/>
+  <circle cx="78" cy="70" r="3" fill="#fbbf24"/>
+  <rect x="57" y="66" width="14" height="9" rx="2.5" fill="#0b1b3a" opacity=".85"/>
+  <rect x="45" y="76" width="38" height="4" rx="2" fill="#cbd5e1"/>
+  <circle cx="38" cy="38" r="3.2" fill="#34d399"/>
+  <circle cx="90" cy="38" r="3.2" fill="#38bdf8"/>
+</svg>
