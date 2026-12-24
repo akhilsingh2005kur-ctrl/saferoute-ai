@@ -507,9 +507,17 @@ create policy own_notification_read on notifications for update to authenticated
 -- ----------------------------------------------------------------------------
 -- Realtime publication (admin dashboard + parent/driver sync)
 -- ----------------------------------------------------------------------------
-do $$ begin
-  alter publication supabase_realtime add table trips, trip_locations, student_trip_status, incidents, notifications;
-exception when duplicate_object then null; end $$;
+do $$ declare t text; begin
+  foreach t in array array[
+    'trips', 'trip_locations', 'student_trip_status', 'incidents', 'notifications',
+    'routes', 'route_stops', 'buses', 'students', 'drivers', 'profiles'
+  ] loop
+    begin
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    exception when duplicate_object then null;
+    end;
+  end loop;
+end $$;
 
 -- Server-side location dedupe: ignore < 10m movement within 5 seconds
 drop function if exists record_trip_location(uuid, double precision, double precision);
@@ -600,7 +608,7 @@ grant execute on function register_push_token(text) to authenticated;
 
 -- PostgREST table privileges are required in addition to RLS policies.
 grant usage on schema public to authenticated;
-grant select, update on table public.profiles, public.drivers to authenticated;
+grant select, update on table public.profiles, public.drivers, public.parents to authenticated;
 grant select, insert, update, delete on table
   public.buses, public.routes, public.route_stops, public.students
   to authenticated;
@@ -612,3 +620,10 @@ grant select on table public.trip_locations to authenticated;
 grant select, insert, update on table
   public.student_trip_status, public.incidents, public.notifications
   to authenticated;
+
+-- The service_role key is server-only (Edge Functions, webhooks). It bypasses
+-- RLS, so it also needs table/sequence privileges to read protected tables.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant all on all routines in schema public to service_role;

@@ -96,7 +96,7 @@ To deliver database notifications to Expo devices:
    supabase functions deploy send-push-notification --no-verify-jwt --project-ref <project-ref>
    ```
 
-2. In Supabase **Database → Webhooks**, add an `INSERT` webhook on `public.notifications` targeting `send-push-notification`. Add the `x-webhook-secret` header with the same secret. The function checks this header, reads the recipient's server-stored Expo token, and sends through Expo's Push API.
+2. Wire notification inserts to the function using either Supabase **Database → Webhooks** (an `INSERT` webhook on `public.notifications` targeting `send-push-notification` with the `x-webhook-secret` header set to the same secret) or the self-contained `backend/supabase/push_webhook.sql` file, which installs `pg_net` and a trigger that posts each new notification to the function while keeping `x-webhook-secret` server-side. The function checks this secret, reads the recipient's server-stored Expo token, and sends through Expo's Push API. In-app Realtime notifications still work if neither is configured.
 
 Incident summaries and push delivery require their respective server configuration. Without the LLM key, incidents are saved with a clearly marked rule-based classification. Without the notification webhook, in-app Realtime notifications still work but remote push is not delivered.
 
