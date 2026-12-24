@@ -37,9 +37,9 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-navy-950 grid lg:grid-cols-2">
       <div className="hidden lg:flex relative flex-col justify-between p-12 bg-navy-950 text-white overflow-hidden">
-        <img src={hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/50" />
+        <img src={hero} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/75 to-navy-950/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/5 to-navy-950/35" />
         <div className="relative flex items-center gap-3">
           <img src={logo} alt="SafeRoute AI logo" className="w-11 h-11 rounded-2xl shadow-lg" />
           <div><p className="font-bold text-lg leading-none">SafeRoute AI</p><p className="text-xs text-slate-400 mt-1">Intelligent School Bus Safety</p></div>
