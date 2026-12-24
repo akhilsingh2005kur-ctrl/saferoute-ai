@@ -9,8 +9,8 @@
       <stop stop-color="#2563eb" stop-opacity=".55"/>
       <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowMint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 760) rotate(90) scale(320 340)">
-      <stop stop-color="#34d399" stop-opacity=".3"/>
+    <radialGradient id="glowMint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 860) rotate(90) scale(330 300)">
+      <stop stop-color="#34d399" stop-opacity=".32"/>
       <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="route" x1="0" y1="800" x2="800" y2="165" gradientUnits="userSpaceOnUse">
@@ -52,40 +52,38 @@
   </g>
 
   <g stroke="#38bdf8" fill="none">
-    <circle cx="345" cy="540" r="172" stroke-opacity=".14" stroke-width="1.5"/>
-    <circle cx="345" cy="540" r="135" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="6 10"/>
-    <circle cx="345" cy="540" r="228" stroke-opacity=".1" stroke-width="1.5" stroke-dasharray="3 14"/>
+    <circle cx="560" cy="822" r="150" stroke-opacity=".16" stroke-width="1.5"/>
+    <circle cx="560" cy="822" r="112" stroke-opacity=".24" stroke-width="1.5" stroke-dasharray="6 10"/>
+    <circle cx="560" cy="822" r="196" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="3 14"/>
   </g>
 
-  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="url(#route)" stroke-width="22" stroke-opacity=".2" stroke-linecap="round" filter="url(#soft)"/>
-  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="url(#route)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
-  <path d="M-30 800 C 150 760 190 580 360 548 C 520 518 545 380 680 305 C 750 267 790 215 830 165" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <path d="M30 960 C 230 940 360 900 470 820 C 560 756 630 680 680 560 C 720 460 720 350 700 288 C 680 232 750 185 840 130" stroke="url(#route)" stroke-width="22" stroke-opacity=".2" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M30 960 C 230 940 360 900 470 820 C 560 756 630 680 680 560 C 720 460 720 350 700 288 C 680 232 750 185 840 130" stroke="url(#route)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M30 960 C 230 940 360 900 470 820 C 560 756 630 680 680 560 C 720 460 720 350 700 288 C 680 232 750 185 840 130" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
 
   <g>
-    <circle cx="83" cy="748" r="12" fill="#071329" stroke="#34d399" stroke-width="3.5"/>
-    <circle cx="83" cy="748" r="4" fill="#a7f3d0"/>
-    <circle cx="458" cy="508" r="12" fill="#071329" stroke="#38bdf8" stroke-width="3.5"/>
-    <circle cx="458" cy="508" r="4" fill="#bae6fd"/>
-    <circle cx="766" cy="239" r="12" fill="#071329" stroke="#60a5fa" stroke-width="3.5"/>
-    <circle cx="766" cy="239" r="4" fill="#dbeafe"/>
+    <circle cx="143" cy="943" r="12" fill="#071329" stroke="#34d399" stroke-width="3.5"/>
+    <circle cx="143" cy="943" r="4" fill="#a7f3d0"/>
+    <circle cx="670" cy="596" r="12" fill="#071329" stroke="#38bdf8" stroke-width="3.5"/>
+    <circle cx="670" cy="596" r="4" fill="#bae6fd"/>
   </g>
 
-  <g filter="url(#glow)" transform="translate(548 378)">
+  <g filter="url(#glow)" transform="translate(700 254)">
     <circle r="18" fill="#38bdf8" fill-opacity=".16"/>
     <path d="M0 -34C-15 -34 -27 -22 -27 -7.5C-27 11 0 32 0 32C0 32 27 11 27 -7.5C27 -22 15 -34 0 -34Z" fill="url(#pinMint)"/>
     <circle cy="-8" r="9" fill="#071329"/>
     <circle cy="-8" r="3.5" fill="#a7f3d0"/>
   </g>
-  <g transform="translate(700 264)">
+  <g transform="translate(754 168)">
     <path d="M0 -25C-11 -25 -20 -16 -20 -5.5C-20 8 0 24 0 24C0 24 20 8 20 -5.5C20 -16 11 -25 0 -25Z" fill="#34d399" fill-opacity=".92"/>
     <circle cy="-6" r="6.5" fill="#071329"/>
   </g>
-  <g transform="translate(150 720)">
+  <g transform="translate(116 922)">
     <path d="M0 -20C-9 -20 -16 -13 -16 -4.5C-16 6.5 0 19 0 19C0 19 16 6.5 16 -4.5C16 -13 9 -20 0 -20Z" fill="#38bdf8" fill-opacity=".9"/>
     <circle cy="-5" r="5" fill="#071329"/>
   </g>
 
-  <g transform="translate(258 492) rotate(-7 92 44)">
+  <g transform="translate(452 770) rotate(-22 92 44)">
     <ellipse cx="92" cy="98" rx="94" ry="16" fill="#020617" fill-opacity=".45" filter="url(#soft)"/>
     <rect x="0" y="6" width="184" height="76" rx="20" fill="url(#busBody)" stroke="#fef3c7" stroke-width="1.5"/>
     <rect x="0" y="62" width="184" height="20" rx="12" fill="#0b1b3a" fill-opacity=".88"/>
